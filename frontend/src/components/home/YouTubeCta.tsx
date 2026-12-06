@@ -55,8 +55,8 @@ export default function YouTubeCta() {
             whileTap={reduced ? undefined : { y: 0, scale: 0.98 }}
             transition={{ duration: 0.18 }}
             className={cn(
-              buttonVariants({ variant: "primary", size: "sm" }),
-              "group/btn shrink-0 self-start sm:self-auto"
+              buttonVariants({ variant: "primary", size: "default" }), // Changed to default
+              "group/btn shrink-0 self-start sm:self-auto px-4 py-2 text-sm" // Added compact padding
             )}
           >
             {t("cta.visit")}
