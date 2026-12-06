@@ -1,33 +1,63 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-/* Future hero media seam: when the owner approves a short premium clip, set
-   `videoSrc` (muted, playsInline, looped, lazy poster fallback) below and render it
-   as an extra layer inside this section. Until then the polished forest-green
-   gradient is the finished, intentional composition — no video is downloaded. */
-const heroMedia: { videoSrc?: string; posterSrc?: string } = {
+/* Hero media config.
+   - `imageSrc` is the static brand banner shipped in /public/hero.png
+   - `videoSrc` remains a reserved seam for the future approved clip
+   - `posterSrc` can later point at a video poster (falls back to imageSrc) */
+const heroMedia: {
+  imageSrc: string;
+  videoSrc?: string;
+  posterSrc?: string;
+} = {
+  imageSrc: "/hero.png",
   videoSrc: undefined,
-  posterSrc: undefined, // e.g. the existing brand banner remains available in Cloudinary
+  posterSrc: undefined,
 };
 
 export default function Hero() {
   const { t } = useI18n();
   const reduced = useReducedMotion();
+
   return (
     <section
       aria-labelledby="hero-title"
       className="hero-gradient relative isolate flex min-h-[min(720px,100svh)] items-center overflow-hidden pt-24 sm:min-h-[640px] lg:min-h-[760px]"
     >
-      {/* Reserved seam for the approved future video/poster — intentionally empty this phase */}
+      {/* ---- Background image layer (hero.png) ---- */}
+      <Image
+        src={heroMedia.imageSrc}
+        alt=""
+        aria-hidden="true"
+        fill
+        priority
+        sizes="100vw"
+        className="pointer-events-none absolute inset-0 -z-20 object-cover object-center"
+      />
+
+      {/* ---- Readability overlay (keeps text WCAG-safe on top of the photo) ---- */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-isoko-forest/85 via-isoko-forest/55 to-isoko-forest/20"
+      />
+
+      {/* ---- Reserved video seam (unchanged behavior) ---- */}
       {heroMedia.videoSrc ? null : null}
 
-      {/* Restrained abstract glows, part of the gradient composition */}
-      <div aria-hidden="true" className="absolute -left-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-isoko-lime/10 blur-3xl" />
-      <div aria-hidden="true" className="absolute bottom-0 right-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-isoko-emerald/20 blur-3xl" />
+      {/* ---- Ambient glows (kept, now sitting above the image) ---- */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-isoko-lime/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 right-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-isoko-emerald/20 blur-3xl"
+      />
 
       <div className="section-shell w-full py-16 sm:py-20 lg:py-24">
         <motion.div
@@ -51,11 +81,17 @@ export default function Hero() {
             {t("hero.body")}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row">
-            <Link href="/videos" className={cn(buttonVariants({ variant: "primary", size: "lg" }))}>
+            <Link
+              href="/videos"
+              className={cn(buttonVariants({ variant: "primary", size: "lg" }))}
+            >
               <i aria-hidden="true" className="fa-solid fa-play text-xs" />
               {t("hero.watch")}
             </Link>
-            <Link href="/blog" className={cn(buttonVariants({ variant: "glass", size: "lg" }))}>
+            <Link
+              href="/blog"
+              className={cn(buttonVariants({ variant: "glass", size: "lg" }))}
+            >
               {t("hero.read")}
               <i aria-hidden="true" className="fa-solid fa-arrow-right text-xs" />
             </Link>

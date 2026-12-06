@@ -9,6 +9,10 @@
   --color-isoko-gold: #F4B942;
   --color-isoko-ink: #09281A;
 
+    /* ... your other variables ... */
+  --font-heavy: var(--font-heavy), sans-serif;
+
+
   /* Premium palette — 2026 redesign tokens */
   --color-isoko-lime: #A3E635;
   --color-isoko-lime-soft: #BEF264;

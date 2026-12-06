@@ -1,4 +1,4 @@
-import { Manrope, Sora } from "next/font/google";
+import { Manrope, Sora, Archivo_Black } from "next/font/google";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
@@ -20,7 +20,16 @@ const manrope = Manrope({
   display: "swap",
 });
 
+// New font for heavy, condensed headings (matches your uploaded image)
+const archivo = Archivo_Black({
+  subsets: ["latin"],
+  weight: "400", // Archivo Black only has 400, but it's naturally very bold
+  variable: "--font-heavy",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
+  // ... (Keep your existing metadata exactly as it is)
   metadataBase: new URL(productionSiteUrl),
   title: {
     default: "Isoko y'Ubworozi | Poultry Farming Knowledge in Rwanda",
@@ -69,7 +78,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="rw" className={`${sora.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="rw" className={`${sora.variable} ${manrope.variable} ${archivo.variable}`} suppressHydrationWarning>
       <head>
         <link
           rel="stylesheet"
